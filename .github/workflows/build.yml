@@ -1,1 +1,47 @@
+name: Build APK
 
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set icon and app name
+        run: |
+          RES=app/src/main/res
+          ICON=873209.jpg
+          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            dir=${d%%:*}; size=${d##*:}
+            mkdir -p $RES/mipmap-$dir
+            rm -f $RES/mipmap-$dir/ic_launcher*
+            convert $ICON -resize ${size}x${size} $RES/mipmap-$dir/ic_launcher.png
+            cp $RES/mipmap-$dir/ic_launcher.png $RES/mipmap-$dir/ic_launcher_round.png
+          done
+          rm -f $RES/mipmap-anydpi*/ic_launcher*.xml
+          M=app/src/main/AndroidManifest.xml
+          sed -i 's|android:label="[^"]*"|android:label="MARS"|g' $M
+          sed -i 's|android:icon="[^"]*"|android:icon="@mipmap/ic_launcher"|g' $M
+          sed -i 's|android:roundIcon="[^"]*"|android:roundIcon="@mipmap/ic_launcher_round"|g' $M
+          find $RES -name strings.xml -exec sed -i 's|<string name="app_name">[^<]*</string>|<string name="app_name">MARS</string>|' {} +
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+
+      - name: Build debug APK
+        run: gradle assembleDebug --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MARS-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
