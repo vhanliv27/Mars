@@ -1,0 +1,6 @@
+{
+  "name": "MARS Sync",
+  "description": "Aplikasi manajemen data real-time & offline-first MARS Area 6 yang terhubung ke API Google Apps Script dengan UI Material Design 3D Bento dan notifikasi push pembaruan server instan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

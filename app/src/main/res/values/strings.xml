@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">MARS Sync</string>
+    <string name="subtitle_area">Monitoring Area Report System · Area 6</string>
+    <string name="status_online">Terhubung · Real-Time</string>
+    <string name="status_offline">Mode Offline · Antrean Aktif</string>
+    <string name="status_syncing">Menyinkronkan ke Server…</string>
+    <string name="action_refresh">Sinkron Sekarang</string>
+    <string name="action_login_server">Hubungkan Akun MARS</string>
+    <string name="action_logout">Keluar Sesi</string>
+    <string name="notification_channel_name">Pembaruan Data Server</string>
+    <string name="notification_channel_desc">Notifikasi instan saat terjadi pembaruan data pada server Google Apps Script</string>
+</resources>
